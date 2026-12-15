@@ -27,9 +27,12 @@ const indice = categorias.map(([c, nome, desc]) => [
   '',
 ].join('\n')).join('\n');
 
+// A descrição usa o bloco ">-" do YAML (linha seguinte com dois espaços de recuo).
+// Sem isso, o ": " no meio do texto quebra a leitura do cabeçalho.
 const skill = `---
 name: vitrine-css
-description: Catálogo de ${efeitos.length} efeitos de interface prontos em HTML, CSS e JS do Gustavo Marques. Use quando o pedido envolver um efeito visual ou de movimento: hover, glassmorphism, liquid glass, neumorfismo, borda em degradê ou animada, neon, texto em degradê ou glitch, fundo aurora ou mesh, animação ao rolar, spinner ou skeleton, switch, modal, accordion, tooltip, carrossel, ou os 12 princípios da animação (squash and stretch, antecipação, follow through, exagero etc.). Também para "deixe esse botão/cartão mais bonito" ou "adicione uma animação".
+description: >-
+  Catálogo de ${efeitos.length} efeitos de interface prontos em HTML, CSS e JS do Gustavo Marques. Use quando o pedido envolver um efeito visual ou de movimento: hover, glassmorphism, liquid glass, neumorfismo, borda em degradê ou animada, neon, texto em degradê ou glitch, fundo aurora ou mesh, animação ao rolar, spinner ou skeleton, switch, modal, accordion, tooltip, carrossel, ou os 12 princípios da animação (squash and stretch, antecipação, follow through, exagero etc.). Também para "deixe esse botão/cartão mais bonito" ou "adicione uma animação".
 ---
 
 # Vitrine CSS
