@@ -27,13 +27,14 @@ São 10 categorias:
 |---|---|
 | `efeitos.mjs` | **Fonte única** dos efeitos: HTML, CSS, JS e textos de cada um |
 | `principios.mjs` | Os 12 princípios da animação (importado por `efeitos.mjs`) |
-| `build.mjs` | Gera `index.html` e `ESTILOS.md` a partir dos dados |
-| `index.html` | Galeria interativa (gerada, não editar à mão) |
+| `build.mjs` | Gera `public/index.html` e `ESTILOS.md` a partir dos dados |
+| `public/index.html` | Galeria interativa (gerada, não editar à mão) |
+| `vercel.json` | Diz à Vercel qual comando rodar e que o site fica em `public/` |
 | `ESTILOS.md` | Catálogo em texto com todo o código (gerado, não editar à mão) |
 
 ## Como usar
 
-Abra o `index.html` no navegador. Não precisa instalar nada.
+Abra o `public/index.html` no navegador. Não precisa instalar nada.
 
 Para adicionar ou alterar um efeito, edite `efeitos.mjs` (ou `principios.mjs`) e rode:
 
@@ -48,6 +49,6 @@ assumem fundo escuro; os que precisam de outro fundo já trazem o próprio.
 
 ## Publicação
 
-Site estático, pensado para a Vercel: importe o repositório em vercel.com/new e mantenha as
-configurações padrão. A Vercel roda `npm run build` e publica o `index.html`. Cada push na `main`
+Site estático, pensado para a Vercel: importe o repositório em vercel.com/new. O `vercel.json` já
+configura tudo: a Vercel roda `npm run build` e publica a pasta `public/`. Cada push na `main`
 publica de novo.

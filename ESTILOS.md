@@ -1,6 +1,6 @@
 # Vitrine CSS
 
-76 efeitos prontos para copiar, em HTML, CSS e, quando precisa, JavaScript. O código deste arquivo é o mesmo que roda na galeria interativa (`index.html`), gerado da mesma fonte (`efeitos.mjs`).
+76 efeitos prontos para copiar, em HTML, CSS e, quando precisa, JavaScript. O código deste arquivo é o mesmo que roda na galeria interativa (`public/index.html`), gerado da mesma fonte (`efeitos.mjs`).
 
 ## Como usar
 
