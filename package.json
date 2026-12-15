@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs && node skill.mjs",
+    "skill:zip": "npm run build && cd skill && rm -f ../vitrine-css.zip && zip -qr ../vitrine-css.zip vitrine-css"
   },
   "engines": {
     "node": ">=18"

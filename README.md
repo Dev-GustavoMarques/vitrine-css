@@ -28,6 +28,8 @@ São 10 categorias:
 | `efeitos.mjs` | **Fonte única** dos efeitos: HTML, CSS, JS e textos de cada um |
 | `principios.mjs` | Os 12 princípios da animação (importado por `efeitos.mjs`) |
 | `build.mjs` | Gera `public/index.html` e `ESTILOS.md` a partir dos dados |
+| `skill.mjs` | Gera a skill do Claude em `skill/vitrine-css/` a partir dos dados |
+| `skill/vitrine-css/` | Skill pronta (gerada, não editar à mão): `SKILL.md` com índice e regras, `references/` com o código por categoria |
 | `public/index.html` | Galeria interativa (gerada, não editar à mão) |
 | `vercel.json` | Diz à Vercel qual comando rodar e que o site fica em `public/` |
 | `ESTILOS.md` | Catálogo em texto com todo o código (gerado, não editar à mão) |
@@ -42,10 +44,22 @@ Para adicionar ou alterar um efeito, edite `efeitos.mjs` (ou `principios.mjs`) e
 npm run build
 ```
 
-Requer Node 18 ou mais novo. O build confere se há ids repetidos e categorias inválidas.
+O mesmo comando regenera a skill. Requer Node 18 ou mais novo. O build confere se há ids repetidos e categorias inválidas.
 
 Cada efeito usa classes com prefixo próprio (`fx-...`) para não colidir com os outros. Os exemplos
 assumem fundo escuro; os que precisam de outro fundo já trazem o próprio.
+
+## Skill do Claude
+
+A skill `vitrine-css` faz o Claude usar os efeitos sozinho quando o pedido envolver um efeito visual,
+lendo só a categoria necessária.
+
+- **Claude Code:** copie `skill/vitrine-css/` para `~/.claude/skills/` (todos os projetos) ou para
+  `.claude/skills/` dentro de um projeto.
+- **claude.ai:** rode `npm run skill:zip` (precisa do comando `zip`), que cria `vitrine-css.zip`, e envie o
+  arquivo em Configurações, Capacidades, Skills.
+
+Depois de mudar um efeito, rode `npm run build` e reinstale a skill: ela é uma cópia e não se atualiza sozinha.
 
 ## Publicação
 
