@@ -1,6 +1,6 @@
-// Gera index.html (galeria) e ESTILOS.md a partir de efeitos.mjs.
+// Gera public/index.html (galeria) e ESTILOS.md a partir de efeitos.mjs.
 // Uso: node build.mjs
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { categorias, efeitos } from './efeitos.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -319,14 +319,15 @@ ${scriptsEfeitos}
 </html>
 `;
 
-writeFileSync(new URL('./index.html', import.meta.url), pagina);
+mkdirSync(new URL('./public/', import.meta.url), { recursive: true });
+writeFileSync(new URL('./public/index.html', import.meta.url), pagina);
 
 // ───────────── MARKDOWN ─────────────
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
 
 const md = [];
 md.push('# Vitrine CSS', '');
-md.push(`${total} efeitos prontos para copiar, em HTML, CSS e, quando precisa, JavaScript. O código deste arquivo é o mesmo que roda na galeria interativa (\`index.html\`), gerado da mesma fonte (\`efeitos.mjs\`).`, '');
+md.push(`${total} efeitos prontos para copiar, em HTML, CSS e, quando precisa, JavaScript. O código deste arquivo é o mesmo que roda na galeria interativa (\`public/index.html\`), gerado da mesma fonte (\`efeitos.mjs\`).`, '');
 md.push('## Como usar', '');
 md.push('- Copie o HTML, o CSS e o JS do efeito. As classes começam com `fx-` para não colidir com as do seu projeto; renomeie à vontade.');
 md.push('- Os exemplos foram feitos para fundo escuro (`#141414`). Os que dependem de um fundo específico (vidro, neumorfismo, sombras em tema claro) já trazem um contêiner com ele.');
